@@ -7,46 +7,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green-deep: #2e7d32;
-  --green-mid: #4caf50;
-  --green-light: #e8f5e9;
-  --green-pale: #f1f8f1;
-  --orange: #ff9800;
-  --orange-light: #fff3e0;
-  --red-yt: #d32f2f;
-  --text: #2d2d2d;
-  --text-muted: #757575;
-  --border: #e0e0e0;
-  --card-bg: #ffffff;
-  --bg: #f5f7f5;
+  --green-deep: #2e7d32; --green-mid: #4caf50; --green-light: #e8f5e9; --green-pale: #f1f8f1;
+  --orange: #ff9800; --orange-light: #fff3e0; --red-yt: #d32f2f;
+  --text: #2d2d2d; --text-muted: #757575; --border: #e0e0e0; --bg: #f5f7f5;
   --mild-bg: #e1f5fe; --mild-text: #0277bd;
   --active-bg: #fff3e0; --active-text: #e65100;
   --levechi-bg: #fce4ec; --levechi-text: #b71c1c;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Noto Sans JP', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding: 0 0 40px;
-}
-#auth-section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  background: linear-gradient(160deg, #f1f8f1 0%, #e8f5e9 60%, #fff8e1 100%);
-}
+body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0 0 40px; }
+#auth-section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; background: linear-gradient(160deg, #f1f8f1 0%, #e8f5e9 60%, #fff8e1 100%); }
 .auth-logo { font-family: 'Noto Serif JP', serif; font-size: 1.6rem; font-weight: 300; color: var(--green-deep); letter-spacing: 0.08em; margin-bottom: 6px; }
 .auth-sub { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 36px; }
 .auth-card { background: white; border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 360px; box-shadow: 0 8px 32px rgba(46,125,50,0.08); text-align: center; }
 .auth-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
 .auth-card input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 1rem; text-align: center; font-family: inherit; transition: border-color 0.2s; margin-bottom: 14px; outline: none; }
 .auth-card input:focus { border-color: var(--green-mid); }
-.btn-primary { display: block; width: 100%; padding: 14px; background: var(--green-deep); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; font-family: inherit; cursor: pointer; transition: background 0.2s; }
+.btn-primary { display: block; width: 100%; padding: 14px; background: var(--green-deep); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; font-family: inherit; cursor: pointer; }
 .btn-primary:hover { background: #1b5e20; }
 .app-header { background: white; padding: 18px 20px 14px; border-bottom: 1px solid var(--border); text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
 .app-header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; font-weight: 400; color: var(--green-deep); letter-spacing: 0.05em; }
@@ -54,22 +31,33 @@ body {
 #app-content { display: none; }
 .section { background: white; border-radius: 16px; padding: 18px 16px; margin: 12px 12px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
 .stamp-header { font-size: 0.82rem; font-weight: 500; color: #f57f17; text-align: center; margin-bottom: 12px; }
-.stamp-grid { display: flex; justify-content: space-between; gap: 8px; }
-.stamp-slot { flex: 1; aspect-ratio: 1; border-radius: 50%; background: #fafafa; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 500; color: #bbb; transition: all 0.3s ease; }
-.stamp-slot.active { border-color: #fbc02d; background: #fff9c4; font-size: 1.3rem; animation: pop 0.3s ease; }
+.stamp-grid { display: flex; justify-content: space-between; gap: 5px; }
+.stamp-slot { flex: 1; aspect-ratio: 1; border-radius: 50%; background: #fafafa; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; color: #bbb; transition: all 0.3s ease; cursor: pointer; user-select: none; }
+.stamp-slot:active { transform: scale(0.9); }
+.stamp-slot.active { border-color: #fbc02d; background: #fff9c4; font-size: 1.1rem; animation: pop 0.3s ease; }
+.stamp-slot.weekend { border-color: #ce93d8; }
+.stamp-slot.weekend.active { border-color: #ab47bc; background: #f3e5f5; }
 @keyframes pop { 0%{transform:scale(0.7)} 70%{transform:scale(1.15)} 100%{transform:scale(1)} }
-.complete-msg { text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--green-deep); margin-top: 10px; display: none; }
+.stamp-count { text-align: center; font-size: 0.8rem; color: var(--green-deep); font-weight: 500; margin-top: 10px; min-height: 1.2em; }
+.complete-msg { text-align: center; font-size: 0.85rem; font-weight: 500; color: var(--green-deep); margin-top: 6px; display: none; }
 .reset-link { display: block; text-align: center; font-size: 0.75rem; color: #bbb; background: none; border: none; text-decoration: underline; cursor: pointer; margin-top: 10px; font-family: inherit; }
 .shortcut-grid { display: flex; gap: 8px; }
-.btn-shortcut { flex: 1; padding: 10px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 500; font-family: inherit; cursor: pointer; border: 1.5px solid var(--border); background: #fafafa; color: var(--text); line-height: 1.4; text-align: center; }
+.btn-shortcut { flex: 1; padding: 10px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 500; font-family: inherit; cursor: pointer; border: 1.5px solid var(--border); background: #fafafa; color: var(--text); line-height: 1.4; text-align: center; transition: all 0.2s; }
+.btn-shortcut:active { transform: scale(0.97); }
 .btn-omikuji { background: var(--orange-light); border-color: #ffcc80; color: #e65100; }
-.filter-label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; }
+.btn-shortcut.active { background: var(--green-light); border-color: var(--green-mid); color: var(--green-deep); font-weight: 700; }
+.filter-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.filter-label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
 .filter-label span { display: inline-block; width: 18px; height: 18px; background: var(--green-deep); color: white; border-radius: 50%; font-size: 0.7rem; text-align: center; line-height: 18px; margin-right: 6px; }
+.shuffle-btn { background: none; border: 1.5px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; color: var(--text-muted); font-family: inherit; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.shuffle-btn:hover { border-color: var(--green-mid); color: var(--green-deep); }
+.shuffle-btn:active { transform: scale(0.95); }
+.shuffle-hint { font-size: 0.68rem; color: #aaa; margin-bottom: 6px; min-height: 1em; }
 .tag-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
 .tag-checkbox { display: none; }
 .tag-label { padding: 6px 13px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; border: 1.5px solid var(--border); background: #fafafa; color: var(--text-muted); transition: all 0.15s; user-select: none; font-family: inherit; }
 .tag-checkbox:checked + .tag-label { background: var(--green-light); color: var(--green-deep); border-color: var(--green-mid); font-weight: 500; }
-.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 4px 0 16px; }
 .search-btn { display: block; width: 100%; padding: 14px; background: var(--green-deep); color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 500; font-family: inherit; cursor: pointer; }
 .search-btn:hover { background: #1b5e20; }
 .result-header { padding: 14px 16px 0; font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
@@ -85,7 +73,7 @@ body {
 .ib-2 { background: var(--active-bg); color: var(--active-text); }
 .ib-3 { background: var(--levechi-bg); color: var(--levechi-text); }
 .video-tags { font-size: 0.76rem; color: #757575; line-height: 1.7; margin-bottom: 10px; }
-.quote-box { background: var(--green-pale); border-left: 3px solid var(--green-mid); padding: 9px 12px; font-size: 0.76rem; color: #555; margin-bottom: 12px; border-radius: 0 6px 6px 0; line-height: 1.6; }
+.quote-box { background: var(--green-pale); border-left: 3px solid var(--green-mid); padding: 9px 12px; font-size: 0.76rem; color: #555; margin-bottom: 12px; border-radius: 0 6px 6px 0; line-height: 1.6; white-space: pre-line; }
 .watch-btn { display: block; text-align: center; background: var(--red-yt); color: white; text-decoration: none; padding: 11px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; }
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); justify-content: center; align-items: center; z-index: 200; padding: 20px; }
 .modal-overlay.open { display: flex; }
@@ -115,27 +103,38 @@ body {
   <div class="section">
     <div class="stamp-header">👟 今週のめざましスタンプラリー 👟</div>
     <div class="stamp-grid">
-      <div class="stamp-slot" id="stamp-0">月</div>
-      <div class="stamp-slot" id="stamp-1">火</div>
-      <div class="stamp-slot" id="stamp-2">水</div>
-      <div class="stamp-slot" id="stamp-3">木</div>
-      <div class="stamp-slot" id="stamp-4">金</div>
+      <div class="stamp-slot" id="stamp-0" onclick="toggleStamp(0)">月</div>
+      <div class="stamp-slot" id="stamp-1" onclick="toggleStamp(1)">火</div>
+      <div class="stamp-slot" id="stamp-2" onclick="toggleStamp(2)">水</div>
+      <div class="stamp-slot" id="stamp-3" onclick="toggleStamp(3)">木</div>
+      <div class="stamp-slot" id="stamp-4" onclick="toggleStamp(4)">金</div>
+      <div class="stamp-slot weekend" id="stamp-5" onclick="toggleStamp(5)">土</div>
+      <div class="stamp-slot weekend" id="stamp-6" onclick="toggleStamp(6)">日</div>
     </div>
-    <div class="complete-msg" id="complete-msg">5日間完走おめでとうございます！👟🌱</div>
+    <div class="stamp-count" id="stamp-count"></div>
+    <div class="complete-msg" id="complete-msg">今週も完走おめでとうございます！👟🌱</div>
     <button class="reset-link" onclick="resetStamps()">スタンプをリセットする</button>
   </div>
   <div class="section">
     <div class="shortcut-grid">
       <button class="btn-shortcut btn-omikuji" onclick="drawOmikuji()">🔮 今日の一本を引く</button>
-      <button class="btn-shortcut" onclick="shortcutFilter('むくみ')">☔️ 梅雨のむくみ</button>
-      <button class="btn-shortcut" onclick="shortcutFilter('リトリート')">🏡 週末リトリート</button>
+      <button class="btn-shortcut" id="btn-mukumi" onclick="toggleShortcut('むくみ','btn-mukumi')">☔️ 梅雨のむくみ</button>
+      <button class="btn-shortcut" id="btn-retreat" onclick="toggleShortcut('リトリート','btn-retreat')">🏡 週末リトリート</button>
     </div>
   </div>
   <div class="section">
-    <div class="filter-label"><span>1</span>今の気分・お悩みは？（複数選択OK）</div>
+    <div class="filter-row">
+      <div class="filter-label"><span>1</span>今の気分・お悩みは？</div>
+      <button class="shuffle-btn" onclick="shuffleBenefits()">🔀 シャッフル</button>
+    </div>
+    <div class="shuffle-hint" id="benefit-hint"></div>
     <div class="tag-grid" id="benefit-tags"></div>
     <hr class="divider">
-    <div class="filter-label"><span>2</span>今日動かしたい部位は？</div>
+    <div class="filter-row">
+      <div class="filter-label"><span>2</span>今日動かしたい部位は？</div>
+      <button class="shuffle-btn" onclick="shuffleParts()">🔀 シャッフル</button>
+    </div>
+    <div class="shuffle-hint" id="part-hint"></div>
     <div class="tag-grid" id="part-tags"></div>
     <button class="search-btn" onclick="searchVideos()">この条件でヨガを探す 🧘‍♀️</button>
   </div>
@@ -152,40 +151,92 @@ body {
 </div>
 <script>
 const videoData = [
-  {id:855,date:"05/01",day_of_week:"金曜日",sub_theme:"リラックスヨガと瞑想・内なる精神と繋がる",intensity:1,intensity_label:"マイルド",target_parts:["背骨","肩甲骨","下半身","軸"],benefits_and_conditions:["リラックス","瞑想","内省","すっきり目覚める"],key_poses:["キャット＆カウ","針の糸通し","戦士のポーズ1","戦士のポーズ2"],youtube_url:"https://youtube.com/live/noKHkn9gLlc?feature=share",english_quote:"Connect with your inner spirit in Warrior II. Hold for as long as you feel strong.\nウォーリアIIで、自分の内なる精神と繋がりましょう。自分が「強い」と感じられる間、そのポーズを保ってみましょう。"},
+  {id:813,date:"03/02",day_of_week:"月曜日",sub_theme:"春の陰ヨガ・肝と胆の経絡を整える",intensity:1,intensity_label:"マイルド",target_parts:["内もも","体側","背骨"],benefits_and_conditions:["リラックス","リトリート","骨盤周りの巡り","だるさ解消"],key_poses:["チャイルドポーズ","スフィンクスのポーズ","アシカのポーズ"],youtube_url:"https://youtube.com/live/V9DC4pITj3Y?feature=share",english_quote:"Yoga is not a competition. Don't compare yourself to others. Your practice is personal, and by embracing yoga you have already won.\nヨガは競争ではありません。あなたの練習はあなた自身のもの。ヨガを受け入れたその瞬間に、あなたはすでに勝っているのです。"},
+  {id:814,date:"03/03",day_of_week:"火曜日",sub_theme:"春の陰ヨガ・股関節と体側を開く",intensity:1,intensity_label:"マイルド",target_parts:["股関節","体側","骨盤"],benefits_and_conditions:["リラックス","骨盤周りの巡り","リトリート","だるさ解消"],key_poses:["スリーピングスワン","スクエアポーズ","前屈"],youtube_url:"https://youtube.com/live/x56a5wzGXh0?feature=share",english_quote:""},
+  {id:815,date:"03/04",day_of_week:"水曜日",sub_theme:"春の陰ヨガ・体側と胆の経絡を整える",intensity:1,intensity_label:"マイルド",target_parts:["体側","股関節","骨盤"],benefits_and_conditions:["リラックス","リトリート","だるさ解消","骨盤周りの巡り"],key_poses:["側屈シューレース","針穴のポーズ"],youtube_url:"https://www.youtube.com/live/PC5kK-xzKkI?si=bdIeap6Fx15LD0ub",english_quote:"Spring is in the air! Open windows and doors to remove stale energy. Allow the fresh spring breeze to flow through your house and refresh your space.\n春の気配が、すぐそこに。窓やドアを開けて、よどんだエネルギーを外へ。新しい風を通し、空間をリフレッシュしましょう。"},
+  {id:816,date:"03/05",day_of_week:"木曜日",sub_theme:"春の陰ヨガ・胆と肝の経絡を巡らせるツイスト",intensity:1,intensity_label:"マイルド",target_parts:["外もも","お尻","背骨","体側"],benefits_and_conditions:["リラックス","リトリート","骨盤周りの巡り","だるさ解消"],key_poses:["半シューレース","座位のツイスト"],youtube_url:"https://youtube.com/live/F_ghwAQ1B6I?feature=share",english_quote:"If you have been sitting for a long time, take a mindful moment to prepare your body for action. Before you move, think \"I am ready,\" and inhale as you stand.\n長く座っていたなら、動き出す前に意識的なひとときを。「私は準備ができている」と心で唱え、立ち上がるときに息を吸う。新しいエネルギーで肺を満たし、次の動きへと備えましょう。"},
+  {id:817,date:"03/06",day_of_week:"金曜日",sub_theme:"春の陰ヨガ・肝と胆のエネルギーを巡らせる",intensity:1,intensity_label:"マイルド",target_parts:["股関節","内もも","体側"],benefits_and_conditions:["リラックス","リトリート","骨盤周りの巡り","だるさ解消"],key_poses:["スクエアポーズ","ドラゴンフライのポーズ"],youtube_url:"https://youtube.com/live/oA7Xnpg8IWM?feature=share",english_quote:"Place an object (for example, a stone or pen) on the end of your finger to explore your sense of balance.\n指先の上に小さな物を乗せて、バランス感覚を感じてみましょう。その物を落とさないようにしながら、少し体を動かしてみるのもよいチャレンジです。"},
+  {id:818,date:"03/09",day_of_week:"月曜日",sub_theme:"月礼拝ウィーク Day1・股関節を大きく開く",intensity:1,intensity_label:"マイルド",target_parts:["股関節","内もも","足首","骨盤"],benefits_and_conditions:["リラックス","骨盤周りの巡り","むくみすっきり","リトリート"],key_poses:["バッダコーナーサナ","スカンダーサナ","マーラーサナ","月礼拝"],youtube_url:"https://youtube.com/live/fDk1ENgwvKA?feature=share",english_quote:"You cannot control the results, only your actions.\n結果をコントロールすることはできない。できるのは、自分の行動だけ。"},
+  {id:819,date:"03/10",day_of_week:"火曜日",sub_theme:"月礼拝ウィーク Day2・体側と脚を伸ばす",intensity:1,intensity_label:"マイルド",target_parts:["体側","内もも","脚","肩甲骨"],benefits_and_conditions:["姿勢改善","リラックス","ブレない安心感","リトリート"],key_poses:["パリフリッタバスチモツターナアサナ","三角のポーズ","月礼拝"],youtube_url:"https://youtube.com/live/WcaRFuXsqVw?feature=share",english_quote:"Remind yourself during the day to roll your shoulders back and pull your shoulder blades down your spine. Keep your chest lifted to promote a feeling of confidence.\n日中、肩を後ろに回し、肩甲骨を背骨の方へやさしく引き下げてみましょう。胸を軽く持ち上げるだけで、呼吸が深くなり、心も少し前向きに。"},
+  {id:820,date:"03/11",day_of_week:"水曜日",sub_theme:"月礼拝ウィーク Day3・女神のポーズで下半身を安定させる",intensity:1,intensity_label:"マイルド",target_parts:["内もも","お尻","腰","下半身"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["仰向けのツイスト","クラムシェル","女神のポーズ"],youtube_url:"https://youtube.com/live/Puu-A7BXtV4?feature=share",english_quote:"Relax your lower back in a gentle Reclined Twist. Lie on your back, inhale, exhale and bend your knees to your chest. Lower your knees to one side, turn your head to the other. Repeat.\nやさしいツイストで腰まわりをゆるめましょう。仰向けで膝を胸に引き寄せ、膝を左へ倒し顔は右へ。腰まわりがゆるむと呼吸も深まります。"},
+  {id:821,date:"03/12",day_of_week:"木曜日",sub_theme:"月礼拝ウィーク Day4・ピラミッドのポーズで骨盤を整える",intensity:1,intensity_label:"マイルド",target_parts:["脚の裏側","骨盤","背骨","ハムストリング"],benefits_and_conditions:["姿勢改善","骨盤周りの巡り","リラックス","リトリート"],key_poses:["ハーフスプリット","ピラミッドのポーズ","月礼拝"],youtube_url:"https://youtube.com/live/gmfms9kra4Y?feature=share",english_quote:"Yoga does not ask you to be more than you are. But it does ask you to be all that you are.\nヨガは、今の自分以上のものになれとは言いません。けれど、今の自分を全部使って生きること、それは求めています。"},
+  {id:822,date:"03/13",day_of_week:"金曜日",sub_theme:"月礼拝ウィーク Day5・三日月のポーズでバランスと体幹を整える",intensity:1,intensity_label:"マイルド",target_parts:["体幹","股関節","脚","背骨"],benefits_and_conditions:["ブレない安心感","姿勢改善","リラックス","リトリート"],key_poses:["キャット＆カウ","ローランジ","ハイランジ","三日月のポーズ","月礼拝"],youtube_url:"https://youtube.com/live/bs7ExSrokMc?feature=share",english_quote:"Listen to your body. If you are recovering from an injury, refrain from a full practice. Focus instead on stretches or gentle exercises that don't put pressure on the affected area.\n体の声を聴きましょう。怪我から回復中なら無理をせず、患部に負担がかからないストレッチや軽い動きを選んで。"},
+  {id:823,date:"03/16",day_of_week:"月曜日",sub_theme:"やさしい筋力アップweek Day1・体幹を目覚めさせる",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","股関節","骨盤"],benefits_and_conditions:["姿勢改善","代謝UP","リラックス","すっきり目覚める"],key_poses:["肘付きプランク","バタフライポーズ"],youtube_url:"https://youtube.com/live/HUi_pWCKBfU?feature=share",english_quote:"Lie on your back and join the soles of your feet together, knees out wide. Breathe and relax into the position.\n仰向けになり、足の裏を合わせて膝を左右に開きます。呼吸を続けながら、心地よくリラックス。"},
+  {id:824,date:"03/17",day_of_week:"火曜日",sub_theme:"やさしい筋力アップweek Day2・股関節とお尻を目覚めさせる",intensity:2,intensity_label:"アクティブ",target_parts:["股関節","お尻","腸腰筋","ハムストリング"],benefits_and_conditions:["代謝UP","むくみすっきり","骨盤周りの巡り","だるさ解消"],key_poses:["片足バランス","ブリッジ","フロッグリフト"],youtube_url:"https://youtube.com/live/RhqlDC07dr4?feature=share",english_quote:"Draw imaginary circles with your hip, knee and ankle joints to keep them flexible and loose.\n股関節・膝・足首で円を描くように動かし、関節を柔らかく保ちましょう。"},
+  {id:825,date:"03/18",day_of_week:"水曜日",sub_theme:"やさしい筋力アップweek Day3・背中トレで姿勢を整える",intensity:2,intensity_label:"アクティブ",target_parts:["背中","背骨","肩甲骨"],benefits_and_conditions:["姿勢改善","代謝UP","すっきり目覚める","だるさ解消"],key_poses:["キャット＆カウ","骨盤押し引き","シャラバーサナ","ダヌラアサナ","バッタのポーズ"],youtube_url:"https://youtube.com/live/fQ_17_aab2Y?feature=share",english_quote:"At the beginning of your practice, set yourself an intention.\n今日の練習のはじめに意図をひとつ決めてみましょう。"},
+  {id:826,date:"03/19",day_of_week:"木曜日",sub_theme:"やさしい筋力アップweek Day4・脚とバランスを鍛える",intensity:2,intensity_label:"アクティブ",target_parts:["脚","足首","体幹","軸"],benefits_and_conditions:["ブレない安心感","代謝UP","姿勢改善","すっきり目覚める"],key_poses:["チェアポーズ","かかと上げ","木のポーズ"],youtube_url:"https://youtube.com/live/BDAklvjIyto?feature=share",english_quote:"Be a lamp to yourself. Be your own confidence.\n自分自身を照らす灯りとなりましょう。自分を信じる力を持ちましょう。"},
+  {id:827,date:"03/23",day_of_week:"月曜日",sub_theme:"マインドフルネス瞑想week Day1・呼吸に気づく",intensity:1,intensity_label:"マイルド",target_parts:["呼吸","自律神経","全身"],benefits_and_conditions:["リラックス","瞑想","内省","ブレない安心感"],key_poses:["片鼻呼吸法","やさしいストレッチ"],youtube_url:"https://youtube.com/live/OdXtpRjoJu0?feature=share",english_quote:"Take a trip to the countryside or walk through the park to revel in the signs of spring. Breathe in the energy!\n春の訪れを感じながら、自然の中を歩いてみましょう。そのエネルギーを呼吸とともに取り入れましょう。"},
+  {id:828,date:"03/24",day_of_week:"火曜日",sub_theme:"マインドフルネス瞑想week Day2・ボディスキャンで今に集中する",intensity:1,intensity_label:"マイルド",target_parts:["全身","股関節","骨盤","脚"],benefits_and_conditions:["リラックス","瞑想","内省","骨盤周りの巡り"],key_poses:["ボディスキャン","セツバンダーサナ","4の字ストレッチ","ジャーヌシールシャーサナ","片足立ち"],youtube_url:"https://youtube.com/live/O6y2KH6_Tms?feature=share",english_quote:"Break poor sitting habits. Place your feet on the floor to align your hips and support your body.\n座り方のクセを見直しましょう。足裏を床につけて座ることで体全体が安定します。"},
+  {id:829,date:"03/25",day_of_week:"水曜日",sub_theme:"マインドフルネス瞑想week Day3・呼吸と動きを合わせて今に集中する",intensity:1,intensity_label:"マイルド",target_parts:["背骨","胸","全身"],benefits_and_conditions:["リラックス","瞑想","内省","リトリート"],key_poses:["スフィンクスのポーズ","チャイルドポーズ","ゆっくりとしたフロー"],youtube_url:"https://youtube.com/live/E_vHn64eUeU?feature=share",english_quote:"Wherever you go, go with all your heart.\nどこへ行くとしても、その瞬間に心を向けてみる。"},
+  {id:830,date:"03/26",day_of_week:"木曜日",sub_theme:"マインドフルネス瞑想week Day4・感情に気づく",intensity:1,intensity_label:"マイルド",target_parts:["全身","腹部","背骨","自律神経"],benefits_and_conditions:["リラックス","瞑想","内省","ブレない安心感"],key_poses:["片足胎児のポーズ","仰向けねじりのポーズ","両足上げ","肩立ちのポーズ","シャバーサナ"],youtube_url:"https://youtube.com/live/ybIUN-TN-N8?feature=share",english_quote:"After Corpse pose, wriggle your fingers and toes to wake your body slowly.\nシャバーサナのあと、指先や足先をやさしく動かしながら体をゆっくり目覚めさせていく。"},
+  {id:831,date:"03/27",day_of_week:"金曜日",sub_theme:"マインドフルネス瞑想week Day5・自分の心地よさを選ぶ陰ヨガ",intensity:1,intensity_label:"マイルド",target_parts:["股関節","内もも","骨盤"],benefits_and_conditions:["リラックス","瞑想","内省","骨盤周りの巡り","リトリート"],key_poses:["カエルのポーズ","スリーピングスワン"],youtube_url:"https://youtube.com/live/e7Fho63KAIk?feature=share",english_quote:"Practise Frog to help open up your hips. Slowly move your knees away from each other and breathe deeply.\nフロッグのポーズで股関節をやさしく開いていきます。膝をゆっくり外へ広げながら深く呼吸。"},
+  {id:832,date:"03/30",day_of_week:"月曜日",sub_theme:"太陽礼拝ウィーク Day1・前屈に集中する太陽礼拝",intensity:2,intensity_label:"アクティブ",target_parts:["背骨","ハムストリング","全身"],benefits_and_conditions:["姿勢改善","リラックス","すっきり目覚める","代謝UP"],key_poses:["前屈","太陽礼拝"],youtube_url:"https://youtube.com/live/sQxbd0zZ1t8?feature=share",english_quote:"Set yourself a new goal to challenge your mind and body.\n心と体に刺激を与えるために、新しい目標を持ってみましょう。"},
+  {id:833,date:"03/31",day_of_week:"火曜日",sub_theme:"太陽礼拝ウィーク Day2・動きの中で静けさを見つける",intensity:2,intensity_label:"アクティブ",target_parts:["背骨","体幹","腕","全身"],benefits_and_conditions:["姿勢改善","代謝UP","ブレない安心感","すっきり目覚める"],key_poses:["アルダウッターナーサナ","プランク","チャトランガ","太陽礼拝"],youtube_url:"https://youtube.com/live/jHV5888UaM0?feature=share",english_quote:"In the midst of movement and chaos, keep stillness inside of you.\n動きや混乱の中にあっても、内側の静けさを保ちましょう。"},
+  {id:834,date:"04/01",day_of_week:"水曜日",sub_theme:"太陽礼拝ウィーク Day3・コブラのポーズで胸を開く",intensity:2,intensity_label:"アクティブ",target_parts:["胸","背骨","全身"],benefits_and_conditions:["姿勢改善","リラックス","すっきり目覚める","ブレない安心感"],key_poses:["コブラのポーズ","太陽礼拝"],youtube_url:"https://youtube.com/live/t9pcTStn62A?feature=share",english_quote:"Try a simple breathing technique. Inhale for six, exhale for twelve.\nシンプルな呼吸法を試してみましょう。6カウントで吸い、12カウントで吐く。"},
+  {id:835,date:"04/02",day_of_week:"木曜日",sub_theme:"太陽礼拝ウィーク Day4・アップドッグとつながりを感じる",intensity:2,intensity_label:"アクティブ",target_parts:["胸","背骨","腕","全身"],benefits_and_conditions:["姿勢改善","代謝UP","内省","ブレない安心感"],key_poses:["アップドッグ","太陽礼拝","ハッピーシート"],youtube_url:"https://youtube.com/live/V__4N2O7Xmw?feature=share",english_quote:"Explore the meaning of yoga - unity.\nヨガの意味は「つながり」。左と右が触れ合うその一点に意識を向けてみましょう。"},
+  {id:836,date:"04/03",day_of_week:"金曜日",sub_theme:"太陽礼拝ウィーク Day5・ウォーリア1にフォーカスした太陽礼拝B",intensity:2,intensity_label:"アクティブ",target_parts:["全身","脚","体幹","背骨"],benefits_and_conditions:["姿勢改善","代謝UP","ブレない安心感","すっきり目覚める"],key_poses:["ウォーリア1","太陽礼拝B"],youtube_url:"https://youtube.com/live/ZghEp-JiPPA?feature=share",english_quote:"Yoga is a light, which once lit will never dim.\nヨガは、一度灯されたら決して消えることのない光。"},
+  {id:837,date:"04/06",day_of_week:"月曜日",sub_theme:"春の陰ヨガ×肝・胆の経絡week Day1・外ももとお尻の奥をゆるめる",intensity:1,intensity_label:"マイルド",target_parts:["外もも","お尻","股関節","体側"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["針穴のポーズ","半シューレースポーズ"],youtube_url:"https://youtube.com/live/hU13FIgShYo?feature=share",english_quote:"Before you go to sleep, reflect on your day. Look for the positive in all your experiences and give thanks.\n眠る前に、1日を振り返りましょう。どんな出来事の中にも良い面を見つけ、感謝の気持ちを向けてみる。"},
+  {id:838,date:"04/07",day_of_week:"火曜日",sub_theme:"春の陰ヨガ×肝・胆の経絡week Day2・お尻と外ももの深部をゆるめる",intensity:1,intensity_label:"マイルド",target_parts:["お尻","外もも","股関節"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["スリーピングスワン","シューレースのポーズ"],youtube_url:"https://youtube.com/live/9WZJGHOO7DM?feature=share",english_quote:"Before you go to sleep, reflect on your day.\n眠る前に、1日を振り返りましょう。"},
+  {id:839,date:"04/08",day_of_week:"水曜日",sub_theme:"春の陰ヨガ×肝・胆の経絡week Day3・体側とツイストで巡りを整える",intensity:1,intensity_label:"マイルド",target_parts:["体側","外もも","背骨","内臓"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["側屈シューレース","座位のツイスト"],youtube_url:"https://youtube.com/live/_CDL7inRJWo?feature=share",english_quote:"Remember the emphasis on the heart. The mind lives in doubt and the heart lives in trust.\n大切なのは、心に意識を向けること。信じることができたとき、自然と中心に戻っていく。"},
+  {id:840,date:"04/09",day_of_week:"木曜日",sub_theme:"春の陰ヨガ×肝・胆の経絡week Day4・スクエアポーズとチャイルドポーズで深部をゆるめる",intensity:1,intensity_label:"マイルド",target_parts:["股関節","お尻","内もも","骨盤"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["スクエアポーズ","ワイドチャイルドポーズ"],youtube_url:"https://youtube.com/live/1LXG0Rr6buc?feature=share",english_quote:"Switch off your TV and spend a night with a yoga book.\nテレビを消して、ヨガの本と過ごす夜をつくってみる。"},
+  {id:841,date:"04/10",day_of_week:"金曜日",sub_theme:"春の陰ヨガ×肝・胆の経絡week Day5・前側を開き背中をゆるめるツイスト",intensity:1,intensity_label:"マイルド",target_parts:["背中","胸","背骨","体側"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["スフィンクスのポーズ","チャイルドポーズ","針の糸通し"],youtube_url:"https://youtube.com/live/BXYtLGM91iE?feature=share",english_quote:""},
+  {id:842,date:"04/13",day_of_week:"月曜日",sub_theme:"月礼拝ウィーク Day1・カパラバティ呼吸法で浄化とリセット",intensity:1,intensity_label:"マイルド",target_parts:["腹部","全身","呼吸"],benefits_and_conditions:["リラックス","リセット","骨盤周りの巡り","リトリート"],key_poses:["カパラバティ呼吸法","月礼拝"],youtube_url:"https://youtube.com/live/NoXPq7FND_4?feature=share",english_quote:"Remove stale air to make way for oxygen-rich air.\n古い空気を出し切り、酸素たっぷりの新しい空気を取り入れましょう。"},
+  {id:843,date:"04/14",day_of_week:"火曜日",sub_theme:"月礼拝ウィーク Day2・ドリシュティで視点を変える",intensity:1,intensity_label:"マイルド",target_parts:["全身","呼吸","軸"],benefits_and_conditions:["リラックス","ブレない安心感","内省","リトリート"],key_poses:["ドリシュティ（一点注視）","月礼拝"],youtube_url:"https://youtube.com/live/NKKkI6Ehs-A?feature=share",english_quote:"Change the way you look at things, and the things you look at change.\nものの見方を変えれば、見えている世界が変わります。"},
+  {id:844,date:"04/15",day_of_week:"水曜日",sub_theme:"月礼拝ウィーク Day3・座った前屈でエネルギーを循環させる",intensity:1,intensity_label:"マイルド",target_parts:["背骨","ハムストリング","腰"],benefits_and_conditions:["リラックス","だるさ解消","骨盤周りの巡り","リトリート"],key_poses:["座った前屈","月礼拝"],youtube_url:"https://youtube.com/live/zr3qoqDB_AE?feature=share",english_quote:"Invigorate your energy flow in Seated Forward Bend.\n座った前屈のポーズで、エネルギーの流れを活性化させましょう。"},
+  {id:845,date:"04/16",day_of_week:"木曜日",sub_theme:"月礼拝ウィーク Day4・膝立ちの月礼拝で大地に近い場所からゆるめる",intensity:1,intensity_label:"マイルド",target_parts:["股関節","骨盤","内もも","腰"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["膝立ちの月礼拝"],youtube_url:"https://youtube.com/live/Ovju3mvedW4?feature=share",english_quote:"Create some time for yourself.\n自分のための時間を作りましょう。「自由な自分」でいられる時間を大切に。"},
+  {id:846,date:"04/17",day_of_week:"金曜日",sub_theme:"月礼拝ウィーク Day5・新月の瞑想・ディヤーナムドラで静けさに戻る",intensity:1,intensity_label:"マイルド",target_parts:["呼吸","自律神経","全身"],benefits_and_conditions:["リラックス","瞑想","内省","リトリート"],key_poses:["ディヤーナ・ムドラ","瞑想"],youtube_url:"https://youtube.com/live/DX-Q7iD6esg?feature=share",english_quote:"This hand gesture means meditation, and provides completeness during still moments.\nこの印は瞑想を意味し、静かな時間に満ち足りた感覚を与えてくれます。"},
+  {id:847,date:"04/20",day_of_week:"月曜日",sub_theme:"やさしい筋トレweek Day1・体幹の軸をつくる",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","お腹","背骨"],benefits_and_conditions:["姿勢改善","代謝UP","ブレない安心感","すっきり目覚める"],key_poses:["ドローイン","片脚引き寄せ","プランク","ドルフィンプランク","ダウンドッグ"],youtube_url:"https://youtube.com/live/9hqFfUVXm28?feature=share",english_quote:"Write a letter or send a card to say hello to someone who is dear to you.\n大切な誰かに、挨拶の手紙やカードを書いて送ってみましょう。"},
+  {id:848,date:"04/21",day_of_week:"火曜日",sub_theme:"やさしい筋トレweek Day2・股関節とお尻の可動域と安定",intensity:2,intensity_label:"アクティブ",target_parts:["股関節","お尻","体幹","脇腹"],benefits_and_conditions:["姿勢改善","代謝UP","骨盤周りの巡り","ブレない安心感"],key_poses:["ドローイン","骨盤押し引き","アンジャネーヤアーサナ"],youtube_url:"https://youtu.be/sygPvTCDT6Y?si=TtwXp0O8aAYITvvO",english_quote:"Mindfully acknowledge a firm connection between yourself and the mat. This is called bandha, meaning lock.\n自分自身とマットの間の力強い繋がりを意識しましょう。これを「バンダ（ロック）」と呼びます。"},
+  {id:849,date:"04/22",day_of_week:"水曜日",sub_theme:"やさしい筋トレweek Day3・背中を鍛えてコブラのポーズを深める",intensity:2,intensity_label:"アクティブ",target_parts:["背中","肩甲骨","胸"],benefits_and_conditions:["姿勢改善","肩こり解消","代謝UP","すっきり目覚める"],key_poses:["W・T・Yの動き","スフィンクス","ベイビーコブラ","バッタのポーズ","コブラのポーズ"],youtube_url:"https://youtube.com/live/StGs4sxq2sc?feature=share",english_quote:"Drink plenty of water to help flush out toxins after your practice.\n練習のあとは、たっぷりの水分を摂って毒素を流し出しましょう。"},
+  {id:850,date:"04/23",day_of_week:"木曜日",sub_theme:"やさしい筋トレweek Day4・脚とバランス・木のポーズを目指す",intensity:2,intensity_label:"アクティブ",target_parts:["脚","ふくらはぎ","体幹","足裏"],benefits_and_conditions:["ブレない安心感","代謝UP","姿勢改善","すっきり目覚める"],key_poses:["歩く瞑想","ふくらはぎのストレッチ","スクワット","ウトカタアサナ","木のポーズ"],youtube_url:"https://youtube.com/live/3AkGEUmlEpM?feature=share",english_quote:"Take a walking meditation to clear your mind.\n心をクリアにするために、歩く瞑想を取り入れてみましょう。"},
+  {id:851,date:"04/24",day_of_week:"金曜日",sub_theme:"やさしい筋トレweek Day5・全身を繋げる太陽礼拝",intensity:2,intensity_label:"アクティブ",target_parts:["全身","体幹","背中","脚"],benefits_and_conditions:["代謝UP","姿勢改善","すっきり目覚める","リフレッシュ"],key_poses:["ドローイン","プランク","アップドッグ","ダウンドッグ","太陽礼拝"],youtube_url:"https://youtube.com/live/UEn3Trnkp9g?feature=share",english_quote:"Have fun in Upturned Beetle to loosen the hips and give relief to the lower back.\nひっくり返ったカブトムシのポーズで遊びながら股関節を緩め、腰をリラックスさせてあげましょう。"},
+  {id:852,date:"04/27",day_of_week:"月曜日",sub_theme:"リラックスヨガと瞑想week Day1・頑張りモードをオフにして安心できる場所へ",intensity:1,intensity_label:"マイルド",target_parts:["首","背中","腰","全身"],benefits_and_conditions:["リラックス","瞑想","だるさ解消","リトリート"],key_poses:["首のストレッチ","ガス抜きのポーズ","ワニのポーズ","合蹠","シャバーサナ"],youtube_url:"https://youtube.com/live/xHepcG034TU?feature=share",english_quote:""},
+  {id:853,date:"04/28",day_of_week:"火曜日",sub_theme:"リラックスヨガと瞑想week Day2・超スローモーションで体の声を聴く",intensity:1,intensity_label:"マイルド",target_parts:["首","肩","背骨","胸"],benefits_and_conditions:["リラックス","瞑想","内省","肩こり解消"],key_poses:["頸椎マッサージ","針の糸通しのポーズ"],youtube_url:"https://youtube.com/live/ol8cHA86utU?feature=share",english_quote:"Today, do your practice in controlled, super slow motion.\n今日は、超スローモーションで動いてみましょう。スピードを落とすと、心も自然と落ち着いてきます。"},
+  {id:854,date:"04/30",day_of_week:"木曜日",sub_theme:"リラックスヨガと瞑想week Day3・マーラーサナで土台を整える",intensity:1,intensity_label:"マイルド",target_parts:["股関節","足首","足裏","腰"],benefits_and_conditions:["リラックス","骨盤周りの巡り","だるさ解消","リトリート"],key_poses:["足指ほぐし","マーラーサナ"],youtube_url:"https://youtube.com/live/6qZSe91ltwA?feature=share",english_quote:"Hold and breathe in a Squat to open up your groin and release compression to the lower back.\nスクワットでキープし、呼吸を深めて。股関節をひらき、腰の圧迫を解放してあげましょう。"},
+  {id:855,date:"05/01",day_of_week:"金曜日",sub_theme:"リラックスヨガと瞑想・内なる精神と繋がる",intensity:1,intensity_label:"マイルド",target_parts:["背骨","肩甲骨","下半身","軸"],benefits_and_conditions:["リラックス","瞑想","内省","すっきり目覚める"],key_poses:["キャット＆カウ","針の糸通し","戦士のポーズ1","戦士のポーズ2"],youtube_url:"https://youtube.com/live/noKHkn9gLlc?feature=share",english_quote:"Connect with your inner spirit in Warrior II.\nウォーリアIIで、自分の内なる精神と繋がりましょう。"},
   {id:856,date:"05/07",day_of_week:"木曜日",sub_theme:"お休み明けのリセット・感覚を確かめる太陽礼拝",intensity:2,intensity_label:"アクティブ",target_parts:["全身","ふくらはぎ","感覚"],benefits_and_conditions:["リセット","すっきり目覚める","代謝UP","むくみすっきり"],key_poses:["太陽礼拝","ふくらはぎのストレッチ"],youtube_url:"https://youtube.com/live/6XV0BeBZmrc?feature=share",english_quote:"Tap into your creative self.\nあなたのクリエイティブな一面を呼び覚ましましょう。"},
   {id:857,date:"05/08",day_of_week:"金曜日",sub_theme:"背骨を整える太陽礼拝・チャクラ意識",intensity:2,intensity_label:"アクティブ",target_parts:["背骨","全身","エネルギー"],benefits_and_conditions:["姿勢改善","代謝UP","すっきり目覚める","ブレない安心感"],key_poses:["太陽礼拝","背骨を動かすポーズ"],youtube_url:"https://youtube.com/live/04OqMFb9Yc8?feature=share",english_quote:"Chakras are non-physical energy points in the body.\nチャクラは体の中にある目に見えないエネルギーポイントです。"},
-  {id:858,date:"05/11",day_of_week:"月曜日",sub_theme:"チャクラと月礼拝（第1・第2チャクラ）",intensity:1,intensity_label:"マイルド",target_parts:["骨盤底","下腹部","股関節","骨盤"],benefits_and_conditions:["ブレない安心感","骨盤周りの巡り","目の疲れ","頭の疲れ","リトリート"],key_poses:["花輪のポーズ","ピラミッドのポーズ","三日月のポーズ"],youtube_url:"https://youtube.com/live/LNPcYn2mUO0?feature=share",english_quote:"Rub your hands together and gently place your palms over your eyes. Breathe.\n両手をこすり合わせて温め、そっと手のひらで目を覆いましょう。深い呼吸を届けてあげてください。"},
+  {id:858,date:"05/11",day_of_week:"月曜日",sub_theme:"チャクラと月礼拝（第1・第2チャクラ）",intensity:1,intensity_label:"マイルド",target_parts:["骨盤底","下腹部","股関節","骨盤"],benefits_and_conditions:["ブレない安心感","骨盤周りの巡り","目の疲れ","頭の疲れ","リトリート"],key_poses:["花輪のポーズ","ピラミッドのポーズ","三日月のポーズ"],youtube_url:"https://youtube.com/live/LNPcYn2mUO0?feature=share",english_quote:"Rub your hands together and gently place your palms over your eyes. Breathe.\n両手をこすり合わせて温め、そっと手のひらで目を覆いましょう。"},
   {id:859,date:"05/12",day_of_week:"火曜日",sub_theme:"チャクラと月礼拝（第3・第4チャクラ）",intensity:1,intensity_label:"マイルド",target_parts:["みぞおち","胸","背骨","肋骨"],benefits_and_conditions:["自己肯定感","ブレない安心感","姿勢改善","リトリート"],key_poses:["月礼拝","胸を開くポーズ","ねじりのポーズ"],youtube_url:"https://youtube.com/live/zwQqQlohkAs?feature=share",english_quote:"Nurture your self-esteem and confidence.\n自己肯定感と自信を育みましょう。"},
   {id:860,date:"05/13",day_of_week:"水曜日",sub_theme:"チャクラと月礼拝（第5チャクラ）",intensity:1,intensity_label:"マイルド",target_parts:["首","喉","肩","甲状腺"],benefits_and_conditions:["肩こり解消","頭の疲れ","リラックス","リトリート"],key_poses:["月礼拝","首すじを伸ばすポーズ","肩甲骨を動かすポーズ"],youtube_url:"https://youtube.com/live/PTz3eyudiLM?feature=share",english_quote:"Speak your truth with kindness and compassion.\n優しさと思いやりの心を持って、あなたの真実を語りましょう。"},
   {id:861,date:"05/14",day_of_week:"木曜日",sub_theme:"チャクラと月礼拝（第6・第7チャクラ）",intensity:1,intensity_label:"マイルド",target_parts:["眉間","頭頂","脳","自律神経"],benefits_and_conditions:["頭の疲れ","目の疲れ","リラックス","リトリート","ブレない安心感"],key_poses:["月礼拝","バランスのポーズ","リラクゼーション"],youtube_url:"https://youtube.com/live/wOxoWdaLvjQ?feature=share",english_quote:"Trust your intuition and connect with higher consciousness.\nあなたの直感を信じ、より高い意識と繋がりましょう。"},
   {id:862,date:"05/15",day_of_week:"金曜日",sub_theme:"チャクラと月礼拝（全チャクラの統合）",intensity:1,intensity_label:"マイルド",target_parts:["全身","背骨","軸","エネルギー"],benefits_and_conditions:["ブレない安心感","リトリート","リラックス","内省"],key_poses:["月礼拝の完成","チャクラ瞑想"],youtube_url:"https://youtube.com/live/b-p42KrBoA4?feature=share",english_quote:"You are a complete and beautiful being.\nあなたは完全で、美しい存在です。"},
-  {id:863,date:"05/18",day_of_week:"月曜日",sub_theme:"チャクラと月礼拝・土台と安心感",intensity:1,intensity_label:"マイルド",target_parts:["骨盤底","下腹部","股関節","骨盤"],benefits_and_conditions:["ブレない安心感","骨盤周りの巡り","目の疲れ","頭の疲れ","リトリート"],key_poses:["花輪のポーズ","ピラミッドのポーズ","三日月のポーズ"],youtube_url:"https://youtube.com/live/cffXEk1EorQ?feature=share",english_quote:"Rub your hands together and gently place your palms over your eyes. Breathe.\n両手をこすり合わせて温め、そっと手のひらで目を覆いましょう。深い呼吸を届けてあげてください。"},
+  {id:863,date:"05/18",day_of_week:"月曜日",sub_theme:"チャクラと月礼拝・土台と安心感",intensity:1,intensity_label:"マイルド",target_parts:["骨盤底","下腹部","股関節","骨盤"],benefits_and_conditions:["ブレない安心感","骨盤周りの巡り","目の疲れ","頭の疲れ","リトリート"],key_poses:["花輪のポーズ","ピラミッドのポーズ","三日月のポーズ"],youtube_url:"https://youtube.com/live/cffXEk1EorQ?feature=share",english_quote:"Rub your hands together and gently place your palms over your eyes. Breathe.\n両手をこすり合わせて温め、そっと手のひらで目を覆いましょう。"},
   {id:864,date:"05/19",day_of_week:"火曜日",sub_theme:"チャクラと月礼拝・自己肯定感",intensity:1,intensity_label:"マイルド",target_parts:["みぞおち","胸","背骨"],benefits_and_conditions:["自己肯定感","姿勢改善","リトリート","ブレない安心感"],key_poses:["胸を開くポーズ","ねじりのポーズ"],youtube_url:"https://youtube.com/live/s7HDbyEIUAs?feature=share",english_quote:"Nurture your self-esteem and confidence.\n自己肯定感と自信を育みましょう。"},
   {id:865,date:"05/20",day_of_week:"水曜日",sub_theme:"チャクラと月礼拝・表現力",intensity:1,intensity_label:"マイルド",target_parts:["首","喉","肩"],benefits_and_conditions:["肩こり解消","頭の疲れ","リラックス","リトリート"],key_poses:["肩甲骨を動かすポーズ","首すじを伸ばすポーズ"],youtube_url:"https://youtube.com/live/j6DBYLY8JuQ?feature=share",english_quote:"Speak your truth with kindness and compassion.\n優しさと思いやりの心を持って、あなたの真実を語りましょう。"},
   {id:866,date:"05/21",day_of_week:"木曜日",sub_theme:"チャクラと月礼拝・直感と自律神経",intensity:1,intensity_label:"マイルド",target_parts:["眉間","頭頂","頭脳"],benefits_and_conditions:["頭の疲れ","目の疲れ","リラックス","リトリート"],key_poses:["アイ・ヨガ","バランスのポーズ"],youtube_url:"https://youtube.com/live/lqbWvO-tTGw?feature=share",english_quote:"Trust your intuition and connect with higher consciousness.\nあなたの直感を信じ、より高い意識と繋がりましょう。"},
   {id:867,date:"05/22",day_of_week:"金曜日",sub_theme:"チャクラと月礼拝・全身の統合",intensity:1,intensity_label:"マイルド",target_parts:["全身","背骨","呼吸"],benefits_and_conditions:["ブレない安心感","リトリート","リラックス","内省"],key_poses:["ウジャーイ呼吸","月礼拝","チャクラ瞑想"],youtube_url:"https://youtube.com/live/cK_0pzH0PMg?feature=share",english_quote:"You are a complete and beautiful being.\nあなたは完全で、美しい存在です。"},
-  {id:868,date:"05/25",day_of_week:"月曜日",sub_theme:"夏に向けて整える・お腹と姿勢",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","お腹","背中","お尻"],benefits_and_conditions:["代謝UP","姿勢改善","すっきり目覚める","だるさ解消"],key_poses:["キャット＆カウ","橋のポーズ","トラのポーズ","プランク"],youtube_url:"https://youtube.com/live/RWXVRTTN7PI?feature=share",english_quote:"Reflect and observe any changes you have experienced during your yoga journey so far.\nこれまでのヨガの旅で経験した変化を振り返り、観察してみましょう。"},
-  {id:869,date:"05/26",day_of_week:"火曜日",sub_theme:"夏に向けて整える・下半身すっきり",intensity:2,intensity_label:"アクティブ",target_parts:["下半身","ふくらはぎ","骨盤","股関節"],benefits_and_conditions:["むくみすっきり","代謝UP","下半身引き締め","だるさ解消"],key_poses:["スクワット","空気椅子のポーズ","女神のポーズ","アンジャネーヤアーサナ"],youtube_url:"https://youtube.com/live/wi9heVCZtIY?feature=share",english_quote:"Be at least as interested in what goes on inside you as what happens outside.\n外側で起きることと同じくらい、あなたの内側で起きていることに興味を持ちましょう。"},
+  {id:868,date:"05/25",day_of_week:"月曜日",sub_theme:"夏に向けて整える・お腹と姿勢",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","お腹","背中","お尻"],benefits_and_conditions:["代謝UP","姿勢改善","すっきり目覚める","だるさ解消"],key_poses:["キャット＆カウ","橋のポーズ","トラのポーズ","プランク"],youtube_url:"https://youtube.com/live/RWXVRTTN7PI?feature=share",english_quote:"Reflect and observe any changes you have experienced during your yoga journey.\nこれまでのヨガの旅で経験した変化を振り返り、観察してみましょう。"},
+  {id:869,date:"05/26",day_of_week:"火曜日",sub_theme:"夏に向けて整える・下半身すっきり",intensity:2,intensity_label:"アクティブ",target_parts:["下半身","ふくらはぎ","骨盤","股関節"],benefits_and_conditions:["むくみすっきり","代謝UP","下半身引き締め","だるさ解消"],key_poses:["スクワット","空気椅子のポーズ","女神のポーズ"],youtube_url:"https://youtube.com/live/wi9heVCZtIY?feature=share",english_quote:"Be at least as interested in what goes on inside you as what happens outside.\n外側で起きることと同じくらい、内側で起きていることに興味を持ちましょう。"},
   {id:870,date:"05/27",day_of_week:"水曜日",sub_theme:"夏に向けて整える・背中＆二の腕すっきり",intensity:3,intensity_label:"レベチ",target_parts:["上半身","背中","二の腕","肩","胸"],benefits_and_conditions:["姿勢改善","肩こり解消","二の腕引き締め","代謝UP"],key_poses:["プランク","片足上げプランク","腕立て伏せ","ダウンドッグ"],youtube_url:"https://youtube.com/live/vExmdLFl-X4?feature=share",english_quote:"Treat your body to a massage. Notice the feelings and sensations before and after.\nあなたの体にマッサージのご褒美を。前後の感覚の変化を味わってみましょう。"},
-  {id:871,date:"05/28",day_of_week:"木曜日",sub_theme:"夏に向けて整える・脇腹＆体幹",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","脇腹","肋骨","胸郭"],benefits_and_conditions:["ウエスト引き締め","代謝UP","姿勢改善","だるさ解消"],key_poses:["ウジャーイ呼吸","サイドプランク","パールシュヴァコーナーサナ","アルダマッツェンドラーサナ"],youtube_url:"https://youtube.com/live/gSfPPQIWA8Y?feature=share",english_quote:"Make a light snoring sound at the back of your throat in Ujjayi, or Ocean Breath.\n喉の奥で小さなイビキのような音を立てて、ウジャーイ呼吸（海の呼吸）を行いましょう。"},
-  {id:872,date:"05/29",day_of_week:"金曜日",sub_theme:"夏に向けて整える・月〜金おさらい総仕上げ",intensity:3,intensity_label:"レベチ",target_parts:["全身","体幹","下半身","腕","肋骨"],benefits_and_conditions:["代謝UP","姿勢改善","リフレッシュ","筋トレ","リトリート"],key_poses:["ウジャーイ呼吸","太陽礼拝B","プランク","椅子のポーズ","戦士のポーズ"],youtube_url:"https://youtube.com/live/tDEjhtWjyh8?feature=share",english_quote:"Indulge and have fun; commit to three yoga sessions a day at sunrise, before lunch and as the sun sets.\n思いきり楽しんで。日の出・昼食前・日没に一日3回ヨガをすることにコミットしてみて。"}
+  {id:871,date:"05/28",day_of_week:"木曜日",sub_theme:"夏に向けて整える・脇腹＆体幹",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","脇腹","肋骨","胸郭"],benefits_and_conditions:["ウエスト引き締め","代謝UP","姿勢改善","だるさ解消"],key_poses:["ウジャーイ呼吸","サイドプランク","パールシュヴァコーナーサナ"],youtube_url:"https://youtube.com/live/gSfPPQIWA8Y?feature=share",english_quote:"Make a light snoring sound at the back of your throat in Ujjayi, or Ocean Breath.\n喉の奥で小さなイビキのような音を立てて、ウジャーイ呼吸を行いましょう。"},
+  {id:872,date:"05/29",day_of_week:"金曜日",sub_theme:"夏に向けて整える・月〜金おさらい総仕上げ",intensity:3,intensity_label:"レベチ",target_parts:["全身","体幹","下半身","腕","肋骨"],benefits_and_conditions:["代謝UP","姿勢改善","リフレッシュ","筋トレ","リトリート"],key_poses:["ウジャーイ呼吸","太陽礼拝B","プランク","椅子のポーズ"],youtube_url:"https://youtube.com/live/tDEjhtWjyh8?feature=share",english_quote:"Indulge and have fun; commit to three yoga sessions a day.\n思いきり楽しんで。一日3回ヨガをすることにコミットしてみて。"}
 ];
-function getUniqueTags(){const b=new Set(),p=new Set();videoData.forEach(v=>{v.benefits_and_conditions.forEach(x=>b.add(x));v.target_parts.forEach(x=>p.add(x))});return{benefits:[...b],parts:[...p]}}
-const STAMP_KEY='yoga_stamps_2026';
-let stamps=JSON.parse(localStorage.getItem(STAMP_KEY))||[false,false,false,false,false];
-function renderStamps(){const days=['月','火','水','木','金'];let all=true;stamps.forEach((on,i)=>{const el=document.getElementById(`stamp-${i}`);if(!el)return;if(on){el.classList.add('active');el.textContent='👟';}else{el.classList.remove('active');el.textContent=days[i];all=false;}});document.getElementById('complete-msg').style.display=all?'block':'none';}
-function stampProgress(d){const m={'月曜日':0,'火曜日':1,'水曜日':2,'木曜日':3,'金曜日':4};const i=m[d];if(i!==undefined){stamps[i]=true;localStorage.setItem(STAMP_KEY,JSON.stringify(stamps));renderStamps();}}
-function resetStamps(){if(confirm('スタンプをリセットしますか？')){stamps=[false,false,false,false,false];localStorage.setItem(STAMP_KEY,JSON.stringify(stamps));renderStamps();}}
+function makeShuffledDeck(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const BATCH=6;
+class Deck{constructor(allTags){this.allTags=[...allTags];this.remaining=makeShuffledDeck(this.allTags);}draw(){if(this.remaining.length<BATCH)this.remaining=makeShuffledDeck(this.allTags);return this.remaining.splice(0,BATCH);}get left(){return this.remaining.length;}}
+let benefitDeck,partDeck;
+function getAllTags(){const b=new Set(),p=new Set();videoData.forEach(v=>{v.benefits_and_conditions.forEach(x=>b.add(x));v.target_parts.forEach(x=>p.add(x));});return{allBenefits:[...b],allParts:[...p]};}
+function renderBenefits(tags){document.getElementById('benefit-hint').textContent=benefitDeck.left<BATCH?`残り${benefitDeck.left}件 → 次でリセット 🌀`:'';document.getElementById('benefit-tags').innerHTML=tags.map((b,i)=>`<input type="checkbox" id="b${i}" class="tag-checkbox" value="${b}" name="benefit"><label for="b${i}" class="tag-label">${b}</label>`).join('');}
+function renderParts(tags){document.getElementById('part-hint').textContent=partDeck.left<BATCH?`残り${partDeck.left}件 → 次でリセット 🌀`:'';document.getElementById('part-tags').innerHTML=tags.map((p,i)=>`<input type="checkbox" id="p${i}" class="tag-checkbox" value="${p}" name="part"><label for="p${i}" class="tag-label">${p}</label>`).join('');}
+function shuffleBenefits(){renderBenefits(benefitDeck.draw());}
+function shuffleParts(){renderParts(partDeck.draw());}
+const STAMP_KEY='cocokara_stamps_v2';
+const DAYS=['月','火','水','木','金','土','日'];
+let stamps=[false,false,false,false,false,false,false];
+function loadStamps(){try{const s=localStorage.getItem(STAMP_KEY);if(s)stamps=JSON.parse(s);}catch(e){stamps=[false,false,false,false,false,false,false];}}
+function saveStamps(){localStorage.setItem(STAMP_KEY,JSON.stringify(stamps));}
+function renderStamps(){let count=0;stamps.forEach((on,i)=>{const el=document.getElementById(`stamp-${i}`);if(!el)return;if(on){el.classList.add('active');el.textContent='👟';count++;}else{el.classList.remove('active');el.textContent=DAYS[i];}});document.getElementById('stamp-count').textContent=count>0?`今週の参加回数：${count}回 🌱`:'';document.getElementById('complete-msg').style.display=stamps.slice(0,5).every(Boolean)?'block':'none';}
+function toggleStamp(i){stamps[i]=!stamps[i];saveStamps();renderStamps();}
+function resetStamps(){if(confirm('スタンプをリセットしますか？')){stamps=[false,false,false,false,false,false,false];saveStamps();renderStamps();}}
 function checkPassword(){const v=document.getElementById('password-input').value;if(v==='cocokara2026'){document.getElementById('auth-section').style.display='none';document.getElementById('app-content').style.display='block';init();}else{alert('合言葉が違います。🔑');}}
-function init(){renderStamps();renderTags();renderCards(videoData);}
-function renderTags(){const{benefits,parts}=getUniqueTags();document.getElementById('benefit-tags').innerHTML=benefits.map((b,i)=>`<input type="checkbox" id="b${i}" class="tag-checkbox" value="${b}" name="benefit"><label for="b${i}" class="tag-label">${b}</label>`).join('');document.getElementById('part-tags').innerHTML=parts.map((p,i)=>`<input type="checkbox" id="p${i}" class="tag-checkbox" value="${p}" name="part"><label for="p${i}" class="tag-label">${p}</label>`).join('');}
-function searchVideos(){const sb=[...document.querySelectorAll('input[name="benefit"]:checked')].map(e=>e.value);const sp=[...document.querySelectorAll('input[name="part"]:checked')].map(e=>e.value);let r=videoData.map(v=>{let s=0;sb.forEach(b=>{if(v.benefits_and_conditions.includes(b))s++;});sp.forEach(p=>{if(v.target_parts.includes(p))s++;});return{...v,score:s}});if(sb.length>0||sp.length>0)r=r.filter(v=>v.score>0);r.sort((a,b)=>b.score!==a.score?b.score-a.score:b.id-a.id);renderCards(r);}
-function shortcutFilter(k){document.querySelectorAll('.tag-checkbox').forEach(c=>c.checked=false);renderCards(videoData.filter(v=>v.benefits_and_conditions.some(b=>b.includes(k))||v.sub_theme.includes(k)));}
-function renderCards(list){const count=document.getElementById('result-count');const c=document.getElementById('video-results');count.textContent=list.length>0?`🧘‍♀️ ${list.length}件のヨガが見つかりました`:'';if(list.length===0){c.innerHTML='<div style="text-align:center;padding:40px 20px;color:#aaa;font-size:0.9rem;">条件に合うヨガが見つかりませんでした。<br>タグを変えてみてください 🌿</div>';return;}const stars=['','★☆☆','★★☆','★★★'];const ib=['','ib-1','ib-2','ib-3'];c.innerHTML=list.map((v,i)=>`<div class="video-card intensity-${v.intensity}">${i===0&&v.score>0?'<div class="badge-top">イチオシ✨</div>':''}<div class="video-meta">${v.date}（${v.day_of_week.replace('曜日','曜')}配信）</div><div class="video-title">${v.sub_theme}</div><div class="intensity-badge ${ib[v.intensity]}">運動量 ${stars[v.intensity]}｜${v.intensity_label}</div><div class="video-tags"><strong>部位：</strong>${v.target_parts.join('・')}<br><strong>効果：</strong>${v.benefits_and_conditions.join('・')}</div>${v.english_quote?`<div class="quote-box">📖 今日の一文<br>${v.english_quote}</div>`:''}<a href="${v.youtube_url}" target="_blank" class="watch-btn" onclick="stampProgress('${v.day_of_week}')">🧘‍♀️ YouTubeで動画を再生する</a></div>`).join('');}
-function drawOmikuji(){const v=videoData[Math.floor(Math.random()*videoData.length)];document.getElementById('modal-quote-text').innerHTML=`<strong>「${v.sub_theme}」</strong>\n\n${v.english_quote||'心地よい呼吸を届けてあげてください。'}`;const btn=document.getElementById('modal-action-btn');btn.textContent=`「${v.sub_theme}」をやってみる ▶`;btn.onclick=()=>{stampProgress(v.day_of_week);window.open(v.youtube_url,'_blank');closeModal();}; document.getElementById('omikuji-modal').classList.add('open');}
+function init(){loadStamps();renderStamps();const{allBenefits,allParts}=getAllTags();benefitDeck=new Deck(allBenefits);partDeck=new Deck(allParts);shuffleBenefits();shuffleParts();renderCards(videoData);}
+const shortcutState={mukumi:false,retreat:false};
+function toggleShortcut(keyword,btnId){const key=btnId==='btn-mukumi'?'mukumi':'retreat';const otherKey=key==='mukumi'?'retreat':'mukumi';const otherBtnId=key==='mukumi'?'btn-retreat':'btn-mukumi';shortcutState[key]=!shortcutState[key];document.getElementById(btnId).classList.toggle('active',shortcutState[key]);if(shortcutState[key]&&shortcutState[otherKey]){shortcutState[otherKey]=false;document.getElementById(otherBtnId).classList.remove('active');}if(shortcutState[key]){document.querySelectorAll('.tag-checkbox').forEach(c=>c.checked=false);renderCards(videoData.filter(v=>v.benefits_and_conditions.some(b=>b.includes(keyword))||v.sub_theme.includes(keyword)));}else{renderCards(videoData);}}
+function searchVideos(){shortcutState.mukumi=false;shortcutState.retreat=false;document.getElementById('btn-mukumi').classList.remove('active');document.getElementById('btn-retreat').classList.remove('active');const sb=[...document.querySelectorAll('input[name="benefit"]:checked')].map(e=>e.value);const sp=[...document.querySelectorAll('input[name="part"]:checked')].map(e=>e.value);let r=videoData.map(v=>{let s=0;sb.forEach(b=>{if(v.benefits_and_conditions.includes(b))s++;});sp.forEach(p=>{if(v.target_parts.includes(p))s++;});return{...v,score:s}});if(sb.length>0||sp.length>0)r=r.filter(v=>v.score>0);r.sort((a,b)=>b.score!==a.score?b.score-a.score:b.id-a.id);renderCards(r);}
+function renderCards(list){const count=document.getElementById('result-count');const c=document.getElementById('video-results');count.textContent=list.length>0?`🧘‍♀️ ${list.length}件のヨガが見つかりました`:'';if(list.length===0){c.innerHTML='<div style="text-align:center;padding:40px 20px;color:#aaa;font-size:0.9rem;">条件に合うヨガが見つかりませんでした。<br>タグを変えてみてください 🌿</div>';return;}const stars=['','★☆☆','★★☆','★★★'];const ib=['','ib-1','ib-2','ib-3'];c.innerHTML=list.map((v,i)=>`<div class="video-card intensity-${v.intensity}">${i===0&&v.score>0?'<div class="badge-top">イチオシ✨</div>':''}<div class="video-meta">${v.date}（${v.day_of_week.replace('曜日','曜')}配信）</div><div class="video-title">${v.sub_theme}</div><div class="intensity-badge ${ib[v.intensity]}">運動量 ${stars[v.intensity]}｜${v.intensity_label}</div><div class="video-tags"><strong>部位：</strong>${v.target_parts.join('・')}<br><strong>効果：</strong>${v.benefits_and_conditions.join('・')}</div>${v.english_quote?`<div class="quote-box">📖 今日の一文\n${v.english_quote}</div>`:''}<a href="${v.youtube_url}" target="_blank" class="watch-btn">🧘‍♀️ YouTubeで動画を再生する</a></div>`).join('');}
+function drawOmikuji(){const v=videoData[Math.floor(Math.random()*videoData.length)];document.getElementById('modal-quote-text').innerHTML=`<strong>「${v.sub_theme}」</strong>\n\n${v.english_quote||'心地よい呼吸を届けてあげてください。'}`;const btn=document.getElementById('modal-action-btn');btn.textContent=`「${v.sub_theme}」をやってみる ▶`;btn.onclick=()=>{window.open(v.youtube_url,'_blank');closeModal();};document.getElementById('omikuji-modal').classList.add('open');}
 function closeModal(){document.getElementById('omikuji-modal').classList.remove('open');}
 </script>
 </body>
 </html>
-
