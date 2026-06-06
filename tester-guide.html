@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テスターガイド｜めざましヨガ コンシェルジュ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f5f7f5;
+  color: #2d2d2d;
+  padding: 20px 16px 60px;
+  line-height: 1.7;
+}
+.container { max-width: 560px; margin: 0 auto; }
+
+.hero {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(160deg, #f1f8f1, #e8f5e9, #fff8e1);
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #2e7d32;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.hero-sub {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 20px;
+}
+.hero-badge {
+  display: inline-block;
+  background: #2e7d32;
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+
+.card-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #aaa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.step-list { list-style: none; }
+.step-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: #2e7d32;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+.info-label {
+  font-size: 0.72rem;
+  color: #aaa;
+  font-weight: 500;
+  min-width: 56px;
+}
+.info-value {
+  font-weight: 600;
+  color: #2e7d32;
+  letter-spacing: 0.04em;
+}
+
+.feature-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.88rem;
+}
+.feature-item:last-child { border-bottom: none; }
+.feature-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+.feature-text strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 2px;
+  color: #2d2d2d;
+}
+.feature-text span {
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.5;
+}
+
+.stamp-explain {
+  background: #fffde7;
+  border: 1.5px dashed #fbc02d;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+.stamp-explain strong { color: #f57f17; }
+
+.fb-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+.fb-item:last-child { border-bottom: none; }
+.fb-check {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.note {
+  background: #e8f5e9;
+  border-left: 3px solid #4caf50;
+  padding: 12px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem;
+  color: #2e7d32;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.75rem;
+  color: #bbb;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="hero-logo">cocokarayoga</div>
+    <div class="hero-sub">めざましヨガ コンシェルジュ</div>
+    <div class="hero-badge">テスターガイド</div>
+  </div>
+
+  <!-- アクセス情報 -->
+  <div class="card">
+    <div class="card-title">Access Info</div>
+    <div class="info-row">
+      <span class="info-label">URL</span>
+      <span class="info-value" style="font-size:0.78rem; word-break:break-all;">yeahassan83.github.io/cocokarayoga/</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">合言葉</span>
+      <span class="info-value">cocokara2026</span>
+    </div>
+    <div class="note">📱 スマホのブラウザで開いてください。ホーム画面に追加するとアプリのように使えます。</div>
+  </div>
+
+  <!-- 使い方 -->
+  <div class="card">
+    <div class="card-title">How To Use｜基本の使い方</div>
+    <ul class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div>URLを開いて合言葉（<strong>cocokara2026</strong>）を入力してログイン</div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div>「今の気分・お悩み」と「動かしたい部位」のタグを選ぶ<br><span style="font-size:0.8rem;color:#888;">🔀 シャッフルボタンで候補を入れ替えられます</span></div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div>「この条件でヨガを探す 🧘‍♀️」をタップ</div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div>気になる動画の「YouTubeで動画を再生する」をタップして視聴</div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div>ヨガができたら、スタンプカードの<strong>その曜日をタップ</strong>してスタンプを押す</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 機能説明 -->
+  <div class="card">
+    <div class="card-title">Features｜各機能の説明</div>
+
+    <div class="feature-item">
+      <div class="feature-icon">🔮</div>
+      <div class="feature-text">
+        <strong>今日の一本を引く（おみくじ）</strong>
+        <span>ランダムに1本の動画を提案します。今日どれにしようか迷ったらこちら。</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">☔️</div>
+      <div class="feature-text">
+        <strong>梅雨のむくみ</strong>
+        <span>むくみ解消に効く動画だけを絞り込みます。もう一度タップで解除。</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">🏡</div>
+      <div class="feature-text">
+        <strong>週末リトリート</strong>
+        <span>ゆったり過ごしたい週末向けの動画を絞り込みます。</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">🔀</div>
+      <div class="feature-text">
+        <strong>シャッフルボタン</strong>
+        <span>タグの候補を入れ替えます。気分・お悩みと部位、それぞれ独立して替えられます。</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">👟</div>
+      <div class="feature-text">
+        <strong>スタンプラリー</strong>
+        <span>月〜日の7マス。ヨガができた日の曜日をタップするとスタンプが押されます。</span>
+      </div>
+    </div>
+
+    <div class="stamp-explain">
+      <strong>⚠️ スタンプについて大切なこと</strong><br>
+      スタンプは<strong>自動ではつきません</strong>。<br>
+      ヨガが終わったら、スタンプカードの<strong>その曜日を自分でタップ</strong>して記録してください。もう一度タップするとオフになります。
+    </div>
+  </div>
+
+  <div class="footer">
+    ご不明な点は瑞絵さんまでお気軽にどうぞ 🙏<br>
+    cocokarayoga
+  </div>
+
+</div>
+</body>
+</html>
