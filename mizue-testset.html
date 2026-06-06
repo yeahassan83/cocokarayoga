@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テスト案内セット｜めざましヨガ コンシェルジュ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+  :root {
+    --ink: #1e2420;
+    --sage: #6b8f76;
+    --sage-mid: #9ab8a4;
+    --sage-pale: #e6efe9;
+    --sage-ultra: #f3f8f5;
+    --warm: #c47a4a;
+    --warm-pale: #f5ede4;
+    --cream: #faf8f4;
+    --gray: #6b6f69;
+    --line-color: #d4e0d8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    padding-bottom: 60px;
+  }
+
+  /* ヘッダー */
+  header {
+    background: var(--ink);
+    color: white;
+    padding: 36px 20px 28px;
+    text-align: center;
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--sage-mid);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: white;
+    margin-bottom: 10px;
+  }
+  header p {
+    font-size: 12px;
+    color: #aab8b0;
+    line-height: 1.8;
+  }
+
+  /* タブ */
+  .tab-bar {
+    display: flex;
+    background: var(--ink);
+    border-top: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px 6px;
+    background: none;
+    border: none;
+    color: #778f80;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-btn.active {
+    color: var(--sage-mid);
+    border-bottom-color: var(--sage-mid);
+  }
+
+  /* コンテンツ */
+  .tab-content { display: none; padding: 24px 16px; }
+  .tab-content.active { display: block; }
+
+  /* カード */
+  .card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--line-color);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--sage-pale);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--line-color);
+  }
+  .card-icon { font-size: 18px; }
+  .card-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .card-body { padding: 18px; }
+
+  /* メッセージボックス */
+  .msg-box {
+    background: var(--sage-ultra);
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink);
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px;
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    margin-top: 4px;
+  }
+  .copy-btn:active { transform: scale(0.97); background: var(--ink); }
+  .copy-btn.copied { background: #3a7a50; }
+
+  /* ポイントリスト */
+  .point-item {
+    border-bottom: 1px solid var(--line-color);
+    padding: 16px 0;
+  }
+  .point-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .point-item:first-child { padding-top: 0; }
+  .point-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .label-send { background: var(--sage-pale); color: var(--sage); }
+  .label-follow { background: var(--warm-pale); color: var(--warm); }
+  .label-collect { background: #eee8f5; color: #7a5fa0; }
+  .point-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .point-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gray);
+  }
+  .point-body strong { color: var(--ink); font-weight: 700; }
+
+  /* URL表示 */
+  .url-chip {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--sage-mid);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin: 6px 0;
+    word-break: break-all;
+    font-family: monospace;
+  }
+
+  /* セクション見出し */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--sage);
+    text-transform: uppercase;
+    margin: 24px 0 12px;
+    font-weight: 700;
+  }
+
+  /* 注記 */
+  .note {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.7;
+    background: var(--warm-pale);
+    border-left: 3px solid var(--warm);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Internal Use · Koichiro → 瑞絵さん</div>
+  <h1>めざましヨガ コンシェルジュ<br>テスト案内セット</h1>
+  <p>瑞絵さんへの依頼文・会員向けメッセージ・<br>進め方のポイントをまとめました</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(0)">①<br>瑞絵さんへ</button>
+  <button class="tab-btn" onclick="switchTab(1)">②<br>会員さんへ</button>
+  <button class="tab-btn" onclick="switchTab(2)">③<br>ポイント集</button>
+</div>
+
+<!-- ① 瑞絵さん向け -->
+<div class="tab-content active" id="tab0">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">✉️</div>
+      <div class="card-title">Koichiro → 瑞絵さんへの依頼文</div>
+    </div>
+    <div class="card-body">
+      <p class="section-label">LINEまたはDM用</p>
+      <div class="msg-box" id="msg1">瑞絵さん、こんにちは！
+
+めざましヨガのアーカイブ検索アプリ、ようやくテストできる段階になりました🎉
+
+会員さん数名に試してもらいたいので、ご協力いただけますか？
+
+---
+
+【お願いしたいこと】
+
+以下の3つのURLを、信頼できる会員さん数名（3〜5名ほど）にDMで送っていただければ嬉しいです。
+
+🧘 アプリ本体
+https://yeahassan83.github.io/cocokarayoga/
+
+📖 テストガイド（使い方の説明）
+※別途URLをお渡しします
+
+✅ チェックリスト（感想を記入して送ってもらうシート）
+https://yeahassan83.github.io/cocokarayoga/tester-checklist.html
+
+---
+
+【会員さんへのお願い】
+
+・実際に使ってみて、気づいたことをチェックリストに記入
+・チェックリストの最後の「送信」ボタンを押すとテキストがコピーされるので、それを瑞絵さんにDMで送ってもらう形です
+
+---
+
+【期間の目安】
+
+1〜2週間ほどで集まれば助かります。
+瑞絵さんに集まったものをまとめて私に転送していただくか、順次共有していただければOKです。
+
+細かい部分は瑞絵さんにお任せしますので、無理のない範囲でお願いします 🙏
+
+何かご不明点があればいつでも聞いてください！</div>
+      <button class="copy-btn" onclick="copyMsg('msg1', this)">📋 このメッセージをコピー</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">瑞絵さんに渡す3つのURL</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13px; color:var(--gray); margin-bottom:12px; line-height:1.7;">依頼文と一緒にこの3つを送ってください</p>
+
+      <p style="font-size:12px; font-weight:700; margin-bottom:4px;">🧘 アプリ本体</p>
+      <div class="url-chip">https://yeahassan83.github.io/cocokarayoga/</div>
+      <p style="font-size:11px; color:var(--gray); margin-bottom:14px;">合言葉：cocokara2026</p>
+
+      <p style="font-size:12px; font-weight:700; margin-bottom:4px;">📖 テストガイド</p>
+      <div class="url-chip">https://yeahassan83.github.io/cocokarayoga/tester-guide.html</div>
+      <p style="font-size:11px; color:var(--gray); margin-bottom:14px;"></p>
+
+      <p style="font-size:12px; font-weight:700; margin-bottom:4px;">✅ チェックリスト</p>
+      <div class="url-chip">https://yeahassan83.github.io/cocokarayoga/tester-checklist.html</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ② 会員さん向け -->
+<div class="tab-content" id="tab1">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💌</div>
+      <div class="card-title">瑞絵さん → 会員さんへのDM文</div>
+    </div>
+    <div class="card-body">
+      <p class="section-label">コピーしてそのまま使えます</p>
+      <div class="msg-box" id="msg2">こんにちは！いつもめざましヨガありがとうございます🌿
+
+実は今、アーカイブ動画を探せる会員専用アプリを開発中なんです✨
+
+「あのヨガもう一度やりたいな」「今日はむくみが気になる」「肩を動かしたい」…そんなとき、気分やお悩みで動画を探せるコンシェルジュアプリです。
+
+まだ開発中なのですが、〇〇さんにぜひ最初に試してほしくてご連絡しました！
+
+---
+
+【お試しの流れ】
+
+①📖 まずテストガイドを読む（所要2〜3分）
+→ https://yeahassan83.github.io/cocokarayoga/tester-guide.html
+
+②🧘 アプリを使ってみる（15〜20分）
+→ https://yeahassan83.github.io/cocokarayoga/
+→ 合言葉：cocokara2026
+
+③✅ チェックリストに感想を書く（5〜10分）
+→ https://yeahassan83.github.io/cocokarayoga/tester-checklist.html
+→ 最後に「送信」を押すとテキストがコピーされるので、このDMに貼り付けて返信してください
+
+---
+
+難しい操作は全然ないので、気軽に試してみてください😊
+気づいたことを何でも教えてもらえると嬉しいです🙏
+
+よろしくお願いします！</div>
+      <button class="copy-btn" onclick="copyMsg('msg2', this)">📋 このメッセージをコピー</button>
+
+      <div class="note">⚠️ テストガイドのURLは完成後に差し替えてください。また「〇〇さん」の部分は会員名に変えて送りましょう。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔁</div>
+      <div class="card-title">フォローアップDM（1週間後）</div>
+    </div>
+    <div class="card-body">
+      <p class="section-label">未返信の方へ</p>
+      <div class="msg-box" id="msg3">こんにちは！先日お送りしたアプリのテストのご連絡、届いてましたか？🌿
+
+もしお忙しければ全然大丈夫なのですが、もし試せそうなら引き続きよろしくお願いします！
+
+チェックリストは5〜10分ほどで終わりますよ😊</div>
+      <button class="copy-btn" onclick="copyMsg('msg3', this)">📋 このメッセージをコピー</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ③ ポイント集 -->
+<div class="tab-content" id="tab2">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📮</div>
+      <div class="card-title">送信前のポイント</div>
+    </div>
+    <div class="card-body">
+
+      <div class="point-item">
+        <div class="point-label label-send">送信前</div>
+        <div class="point-title">テスターは3〜5名がベスト</div>
+        <div class="point-body">多すぎると回収・整理が大変になります。<strong>アクティブで意見をくれそうな方</strong>を瑞絵さんの判断で選んでもらいましょう。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-send">送信前</div>
+        <div class="point-title">グループではなく個別DMで</div>
+        <div class="point-body">グループだと「誰かがやってくれる」と思われて誰もやらない現象が起きがちです。<strong>一人ひとりに個別に送る</strong>のが回収率アップの鍵。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-send">送信前</div>
+        <div class="point-title">テストガイドURLを先に完成させる</div>
+        <div class="point-body">会員さんへの案内文にテストガイドURLが含まれます。送る前に<strong>テストガイドのページが実際に開けるか</strong>確認してから送りましょう。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💬</div>
+      <div class="card-title">送信後・フォローアップのポイント</div>
+    </div>
+    <div class="card-body">
+
+      <div class="point-item">
+        <div class="point-label label-follow">フォロー</div>
+        <div class="point-title">1週間後にリマインドを送る</div>
+        <div class="point-body">未返信の方へ1回だけやさしくリマインド。②の「フォローアップDM」をそのまま使ってください。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-follow">フォロー</div>
+        <div class="point-title">「難しくない」を強調してOK</div>
+        <div class="point-body">会員さんが「テスターって大変そう」と思って尻込みしないよう、<strong>「5〜10分で終わる」「気づいたことを書くだけ」</strong>と気軽さを伝えるのがポイントです。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-follow">フォロー</div>
+        <div class="point-title">感想が来たらすぐ「ありがとう」を</div>
+        <div class="point-body">瑞絵さんから会員さんへ一言お礼を。テスターとして参加した体験がポジティブなものになると、リリース後も応援してくれる会員になってもらいやすいです。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📥</div>
+      <div class="card-title">回収・Koichiroへの共有</div>
+    </div>
+    <div class="card-body">
+
+      <div class="point-item">
+        <div class="point-label label-collect">回収</div>
+        <div class="point-title">チェックリストの返信テキストをそのまま転送</div>
+        <div class="point-body">会員さんから届いたテキスト（コピーされたフィードバック）を、<strong>整理せずそのままKoichiroに転送</strong>でOKです。瑞絵さんが解釈・フィルターする手間は不要。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-collect">回収</div>
+        <div class="point-title">届いたものから順次共有でOK</div>
+        <div class="point-body">全員揃ってから送る必要はありません。<strong>1件届いたらその都度転送</strong>してもらえると、Koichiroが早めに動けます。</div>
+      </div>
+
+      <div class="point-item">
+        <div class="point-label label-collect">回収</div>
+        <div class="point-title">瑞絵さん自身の感想も超貴重</div>
+        <div class="point-body">インストラクター本人としての視点（運動強度の正確さ、タグの言葉の自然さなど）は会員とは別の価値があります。<strong>瑞絵さん自身もアプリを触ってみて、気になったことをKoichiroに共有</strong>してもらえると助かります。</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(n) {
+    document.querySelectorAll('.tab-content').forEach((el, i) => {
+      el.classList.toggle('active', i === n);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === n);
+    });
+  }
+
+  function copyMsg(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ コピーしました！';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 このメッセージをコピー';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
