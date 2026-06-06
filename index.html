@@ -212,6 +212,30 @@ const videoData = [
   {id:871,date:"05/28",day_of_week:"木曜日",sub_theme:"夏に向けて整える・脇腹＆体幹",intensity:2,intensity_label:"アクティブ",target_parts:["体幹","脇腹","肋骨","胸郭"],benefits_and_conditions:["ウエスト引き締め","代謝UP","姿勢改善","だるさ解消"],key_poses:["ウジャーイ呼吸","サイドプランク","パールシュヴァコーナーサナ"],youtube_url:"https://youtube.com/live/gSfPPQIWA8Y?feature=share",english_quote:"Make a light snoring sound at the back of your throat in Ujjayi, or Ocean Breath.\n喉の奥で小さなイビキのような音を立てて、ウジャーイ呼吸を行いましょう。"},
   {id:872,date:"05/29",day_of_week:"金曜日",sub_theme:"夏に向けて整える・月〜金おさらい総仕上げ",intensity:3,intensity_label:"レベチ",target_parts:["全身","体幹","下半身","腕","肋骨"],benefits_and_conditions:["代謝UP","姿勢改善","リフレッシュ","筋トレ","リトリート"],key_poses:["ウジャーイ呼吸","太陽礼拝B","プランク","椅子のポーズ"],youtube_url:"https://youtube.com/live/tDEjhtWjyh8?feature=share",english_quote:"Indulge and have fun; commit to three yoga sessions a day.\n思いきり楽しんで。一日3回ヨガをすることにコミットしてみて。"}
 ];
+
+// ── 認証（localStorageで永続化）──
+const AUTH_KEY = 'cocokara_auth';
+function checkPassword() {
+  const v = document.getElementById('password-input').value;
+  if (v === 'cocokara2026') {
+    localStorage.setItem(AUTH_KEY, 'ok');
+    showApp();
+  } else {
+    alert('合言葉が違います。🔑');
+  }
+}
+function showApp() {
+  document.getElementById('auth-section').style.display = 'none';
+  document.getElementById('app-content').style.display = 'block';
+  init();
+}
+// ページ読み込み時に認証チェック
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem(AUTH_KEY) === 'ok') {
+    showApp();
+  }
+});
+
 function makeShuffledDeck(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const BATCH=6;
 class Deck{constructor(allTags){this.allTags=[...allTags];this.remaining=makeShuffledDeck(this.allTags);}draw(){if(this.remaining.length<BATCH)this.remaining=makeShuffledDeck(this.allTags);return this.remaining.splice(0,BATCH);}get left(){return this.remaining.length;}}
@@ -229,7 +253,6 @@ function saveStamps(){localStorage.setItem(STAMP_KEY,JSON.stringify(stamps));}
 function renderStamps(){let count=0;stamps.forEach((on,i)=>{const el=document.getElementById(`stamp-${i}`);if(!el)return;if(on){el.classList.add('active');el.textContent='👟';count++;}else{el.classList.remove('active');el.textContent=DAYS[i];}});document.getElementById('stamp-count').textContent=count>0?`今週の参加回数：${count}回 🌱`:'';document.getElementById('complete-msg').style.display=stamps.slice(0,5).every(Boolean)?'block':'none';}
 function toggleStamp(i){stamps[i]=!stamps[i];saveStamps();renderStamps();}
 function resetStamps(){if(confirm('スタンプをリセットしますか？')){stamps=[false,false,false,false,false,false,false];saveStamps();renderStamps();}}
-function checkPassword(){const v=document.getElementById('password-input').value;if(v==='cocokara2026'){document.getElementById('auth-section').style.display='none';document.getElementById('app-content').style.display='block';init();}else{alert('合言葉が違います。🔑');}}
 function init(){loadStamps();renderStamps();const{allBenefits,allParts}=getAllTags();benefitDeck=new Deck(allBenefits);partDeck=new Deck(allParts);shuffleBenefits();shuffleParts();renderCards(videoData);}
 const shortcutState={mukumi:false,retreat:false};
 function toggleShortcut(keyword,btnId){const key=btnId==='btn-mukumi'?'mukumi':'retreat';const otherKey=key==='mukumi'?'retreat':'mukumi';const otherBtnId=key==='mukumi'?'btn-retreat':'btn-mukumi';shortcutState[key]=!shortcutState[key];document.getElementById(btnId).classList.toggle('active',shortcutState[key]);if(shortcutState[key]&&shortcutState[otherKey]){shortcutState[otherKey]=false;document.getElementById(otherBtnId).classList.remove('active');}if(shortcutState[key]){document.querySelectorAll('.tag-checkbox').forEach(c=>c.checked=false);renderCards(videoData.filter(v=>v.benefits_and_conditions.some(b=>b.includes(keyword))||v.sub_theme.includes(keyword)));}else{renderCards(videoData);}}
