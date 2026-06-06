@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>めざましヨガ コンシェルジュ｜テスターチェックリスト</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Shippori+Mincho:wght@400;600&display=swap');
+
+  :root {
+    --sage: #7a9e87;
+    --sage-light: #b5cebf;
+    --sage-pale: #e8f0eb;
+    --cream: #faf7f2;
+    --charcoal: #2d3330;
+    --warm-gray: #6b7068;
+    --accent: #c4845a;
+    --accent-light: #f0ddd0;
+    --done-bg: #d4e8da;
+    --done-text: #3a6b4a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  /* ヘッダー */
+  header {
+    background: var(--sage);
+    color: white;
+    padding: 32px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* 進捗バー */
+  .progress-bar-wrap {
+    background: var(--sage-pale);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sage-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+  .progress-label span:last-child {
+    font-weight: 700;
+    color: var(--sage);
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--sage-light);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* セクション */
+  .section {
+    margin: 20px 16px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-icon {
+    width: 34px; height: 34px;
+    background: var(--sage);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .section-count {
+    font-size: 11px;
+    color: var(--warm-gray);
+    margin-left: auto;
+  }
+
+  /* チェックアイテム */
+  .check-item {
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid #e2ebe5;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .check-item.checked {
+    background: var(--done-bg);
+    border-color: var(--sage);
+  }
+  .check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--sage-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 13px;
+  }
+  .check-item.checked .check-box {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+  }
+  .check-text {
+    flex: 1;
+  }
+  .check-main {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--charcoal);
+  }
+  .check-item.checked .check-main {
+    color: var(--done-text);
+  }
+  .check-sub {
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .check-item.checked .check-sub {
+    color: #5a8a6a;
+  }
+
+  /* 感想欄 */
+  .feedback-section {
+    margin: 24px 16px 0;
+  }
+  .feedback-box {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #e2ebe5;
+    padding: 16px;
+  }
+  .feedback-box h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+  .fb-q {
+    margin-bottom: 16px;
+  }
+  .fb-q label {
+    display: block;
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-bottom: 6px;
+  }
+  .fb-q textarea {
+    width: 100%;
+    border: 1.5px solid #dde8e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    resize: none;
+    background: var(--cream);
+    line-height: 1.6;
+    outline: none;
+  }
+  .fb-q textarea:focus {
+    border-color: var(--sage);
+  }
+  .star-row {
+    display: flex;
+    gap: 8px;
+  }
+  .star-btn {
+    font-size: 26px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.15s, transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+    padding: 2px;
+  }
+  .star-btn.active { opacity: 1; transform: scale(1.1); }
+
+  /* 送信ボタン */
+  .submit-btn {
+    display: block;
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 16px;
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .submit-btn:active { transform: scale(0.98); background: var(--charcoal); }
+
+  /* 完了メッセージ */
+  .complete-msg {
+    display: none;
+    margin: 20px 16px 0;
+    background: var(--done-bg);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .complete-msg.show { display: block; }
+  .complete-msg .emoji { font-size: 36px; margin-bottom: 8px; }
+  .complete-msg p {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    color: var(--done-text);
+    line-height: 1.7;
+  }
+
+  /* フッター */
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--sage-light);
+    padding: 0 20px;
+    line-height: 1.8;
+  }
+
+  input[type="checkbox"] { display: none; }
+  .divider {
+    height: 1px;
+    background: var(--sage-pale);
+    margin: 24px 0 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Tester's Checklist</div>
+  <h1>めざましヨガ コンシェルジュ<br>テスターチェックリスト</h1>
+  <div class="header-sub">ご協力ありがとうございます 🙏<br>気づいたことを何でも教えてください</div>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label">
+    <span>チェック進捗</span>
+    <span id="progress-text">0 / 16</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- セクション1: ログイン -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🔑</div>
+    <div class="section-title">ログイン</div>
+    <div class="section-count">2項目</div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">合言葉を入力してログインできた</div>
+        <div class="check-sub">合言葉：cocokara2026</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">ページを閉じて再度開いたとき、ログイン状態が保たれていた</div>
+        <div class="check-sub">アプリを閉じて再び開いたとき、また合言葉を求められなかったか確認</div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<!-- セクション2: スタンプラリー -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">👟</div>
+    <div class="section-title">スタンプラリー</div>
+    <div class="section-count">3項目</div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">曜日をタップするとスタンプが押せた</div>
+        <div class="check-sub">月〜日のどれかを試してみてください</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">もう一度タップするとスタンプが消せた</div>
+        <div class="check-sub">間違えて押したときのために必要な機能です</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">ページを閉じて再度開いてもスタンプが残っていた</div>
+        <div class="check-sub">押したスタンプが消えていないか確認</div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<!-- セクション3: ヨガ検索 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🧘</div>
+    <div class="section-title">ヨガの検索</div>
+    <div class="section-count">5項目</div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">①「今の気分・お悩み」からタグを選んで検索できた</div>
+        <div class="check-sub">例：「疲れている」「むくみ」など</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">②「動かしたい部位」からタグを選んで検索できた</div>
+        <div class="check-sub">例：「肩」「股関節」など</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">🔀シャッフルボタンで別の動画が出てきた</div>
+        <div class="check-sub">何度か押して毎回違う動画が出るか確認</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">🔮おみくじ（今日の一本を引く）で動画が表示された</div>
+        <div class="check-sub">一文メッセージとともに動画が提案されるか確認</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">ショートカットボタン（☔️梅雨のむくみ／🏡週末リトリート）が使えた</div>
+        <div class="check-sub">ボタンをタップして結果が絞り込まれるか確認</div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<!-- セクション4: 動画再生 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">▶️</div>
+    <div class="section-title">動画の再生</div>
+    <div class="section-count">3項目</div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">「このヨガをやってみる ▶」ボタンを押すとYouTubeが開いた</div>
+        <div class="check-sub">YouTubeアプリまたはブラウザで動画が正しく再生されるか</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">動画が実際の内容と合っていた</div>
+        <div class="check-sub">タイトルやテーマが提示された動画と一致しているか。ズレていたら動画番号を教えてください</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">「閉じる」ボタンで動画カードが閉じた</div>
+        <div class="check-sub">動画を選んだ後、元の画面に戻れるか確認</div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<!-- セクション5: 全体的な使いやすさ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📱</div>
+    <div class="section-title">全体の使いやすさ</div>
+    <div class="section-count">3項目</div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">文字や説明がわかりやすかった</div>
+        <div class="check-sub">意味がわからなかった言葉や表示があれば感想欄に</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">ボタンが押しやすいサイズ・配置だった</div>
+        <div class="check-sub">タップしにくかった箇所があれば教えてください</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <label class="check-label">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <div class="check-main">全体的な動作が重くなかった（読み込みが遅いなど）</div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<!-- 感想欄 -->
+<div class="divider"></div>
+<div class="feedback-section">
+  <div class="feedback-box">
+    <h3>💬 自由記述（気づいたことを何でも）</h3>
+
+    <div class="fb-q">
+      <label>このアプリの使いやすさは？</label>
+      <div class="star-row" id="stars">
+        <button class="star-btn" onclick="setStars(1)">⭐</button>
+        <button class="star-btn" onclick="setStars(2)">⭐</button>
+        <button class="star-btn" onclick="setStars(3)">⭐</button>
+        <button class="star-btn" onclick="setStars(4)">⭐</button>
+        <button class="star-btn" onclick="setStars(5)">⭐</button>
+      </div>
+    </div>
+
+    <div class="fb-q">
+      <label>よかった点・気に入ったところ</label>
+      <textarea rows="3" placeholder="例：おみくじが楽しかった、タグで絞れるのが便利…"></textarea>
+    </div>
+
+    <div class="fb-q">
+      <label>わかりにくかった点・改善してほしいところ</label>
+      <textarea rows="3" placeholder="例：ボタンの意味がわからなかった、〇〇が見つけにくい…"></textarea>
+    </div>
+
+    <div class="fb-q">
+      <label>動画の内容とアプリの情報がズレていた場合（動画番号と内容）</label>
+      <textarea rows="2" placeholder="例：No.815 タイトルが違うように感じた…"></textarea>
+    </div>
+
+    <div class="fb-q">
+      <label>あったら嬉しい機能・その他なんでも</label>
+      <textarea rows="3" placeholder="自由に書いてください✏️"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitFeedback()">チェックリストを送信する 📩</button>
+  </div>
+</div>
+
+<div class="complete-msg" id="complete-msg">
+  <div class="emoji">🌿</div>
+  <p>ご協力ありがとうございます！<br>いただいたフィードバックを活かして<br>より良いアプリにしていきます。<br><br>引き続きめざましヨガをよろしくお願いします 🙏</p>
+</div>
+
+<footer>
+  めざましヨガ コンシェルジュ｜テスター限定版<br>
+  ご不明な点はKoichiroまでご連絡ください
+</footer>
+
+<script>
+  const TOTAL = 16;
+  let checked = 0;
+  let stars = 0;
+
+  function toggle(el) {
+    const wasChecked = el.classList.contains('checked');
+    el.classList.toggle('checked');
+    checked += wasChecked ? -1 : 1;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    document.getElementById('progress-text').textContent = `${checked} / ${TOTAL}`;
+    document.getElementById('progress-fill').style.width = `${(checked / TOTAL) * 100}%`;
+  }
+
+  function setStars(n) {
+    stars = n;
+    document.querySelectorAll('.star-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i < n);
+    });
+  }
+
+  function submitFeedback() {
+    const textareas = document.querySelectorAll('textarea');
+    const feedback = {
+      checkedCount: checked,
+      stars: stars,
+      good: textareas[0].value,
+      improve: textareas[1].value,
+      videoIssues: textareas[2].value,
+      wishList: textareas[3].value,
+    };
+
+    // クリップボードにコピー
+    const summary = [
+      `【めざましヨガ コンシェルジュ テスターレポート】`,
+      `チェック完了：${feedback.checkedCount} / ${TOTAL}項目`,
+      `使いやすさ：${'⭐'.repeat(feedback.stars || 0)} (${feedback.stars || '未評価'}/5)`,
+      ``,
+      `◎ よかった点`,
+      feedback.good || '（記入なし）',
+      ``,
+      `△ 改善点`,
+      feedback.improve || '（記入なし）',
+      ``,
+      `⚠️ 動画のズレ`,
+      feedback.videoIssues || '（記入なし）',
+      ``,
+      `💡 あったら嬉しい機能`,
+      feedback.wishList || '（記入なし）',
+    ].join('\n');
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).then(() => {
+        document.getElementById('complete-msg').classList.add('show');
+        document.getElementById('complete-msg').scrollIntoView({ behavior: 'smooth' });
+        alert('フィードバックをコピーしました！\nLINEやメールに貼り付けてKoichiroに送ってください 📋');
+      });
+    } else {
+      document.getElementById('complete-msg').classList.add('show');
+      document.getElementById('complete-msg').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+</body>
+</html>
